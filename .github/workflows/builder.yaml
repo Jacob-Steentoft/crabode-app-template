@@ -41,14 +41,16 @@ jobs:
           URL: ${{ steps.info.outputs.url }}
           VERSION: ${{ steps.info.outputs.version }}
         run: |
+          image=$(jq -r . <<<"${IMAGE}")
+          url=$(jq -r . <<<"${URL}")
           {
-            echo "image_name=${IMAGE##*/}"
-            echo "registry_prefix=${IMAGE%/*}"
-            echo "name=${NAME}"
-            echo "description=${DESCRIPTION}"
-            echo "version=${VERSION}"
-            if [[ -n "${URL}" && "${URL}" != "null" ]]; then
-              echo "url=${URL}"
+            echo "image_name=${image##*/}"
+            echo "registry_prefix=${image%/*}"
+            echo "name=$(jq -r . <<<"${NAME}")"
+            echo "description=$(jq -r . <<<"${DESCRIPTION}")"
+            echo "version=$(jq -r . <<<"${VERSION}")"
+            if [[ -n "${url}" && "${url}" != "null" ]]; then
+              echo "url=${url}"
             fi
           } >> "$GITHUB_OUTPUT"
 
