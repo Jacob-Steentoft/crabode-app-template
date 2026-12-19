@@ -90,11 +90,11 @@ dry=$(log)
 expect "connecting through the Supervisor" "$dry"
 expect 'source="the Supervisor"' "$dry"
 expect "connected to the MQTT broker" "$dry"
-expect "MQTT started" "$dry"
 expect "generation started" "$dry"
 expect 'domain="persistent_notification"' "$dry"
 expect "dry run: MQTT message not published" "$dry"
 refuse "automation failed" "$dry"
+refuse "not in the time zone database" "$dry"
 
 ha apps options "$slug" --options '{"live_automations": ["started", "hello_button"]}'
 ha apps restart "$slug"

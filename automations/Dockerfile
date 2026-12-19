@@ -6,5 +6,6 @@ COPY src src
 RUN touch src/main.rs && cargo build --release --locked
 
 FROM alpine:3.23
+RUN apk add --no-cache tzdata
 COPY --from=build /build/target/release/automations /usr/bin/automations
 CMD ["/usr/bin/automations"]
