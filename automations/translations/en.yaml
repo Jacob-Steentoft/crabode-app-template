@@ -1,0 +1,4 @@
+configuration:
+  live_automations:
+    name: Live automations
+    description: The automations that act for real. The others only log what they would do.
