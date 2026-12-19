@@ -12,6 +12,12 @@ stop_timeout=${stop_timeout:-10}
 inside() { docker exec "$container" "$@"; }
 ha() { inside docker exec hassio_cli ha "$@"; }
 log() { ha apps logs "$slug" | sed 's/\x1b\[[0-9;]*m//g'; }
+supervisor_api() {
+  local token
+  token=$(inside docker exec hassio_cli printenv SUPERVISOR_TOKEN)
+  inside curl -fsS -X POST -H "Authorization: Bearer $token" -H "Content-Type: application/json" \
+    --data "$2" "http://172.30.32.2$1"
+}
 
 wait_for() {
   local what=$1 seconds=$2
@@ -96,7 +102,7 @@ expect "dry run: MQTT message not published" "$dry"
 refuse "automation failed" "$dry"
 refuse "not in the time zone database" "$dry"
 
-ha apps options "$slug" --options '{"live_automations": ["started", "hello_button"]}'
+supervisor_api "/addons/$slug/options" '{"options": {"live_automations": ["started", "hello_button"]}}'
 ha apps restart "$slug"
 wait_for "the app's live start" 300 runs_live
 sleep 10
