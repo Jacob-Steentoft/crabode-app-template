@@ -1,0 +1,18 @@
+# https://contributors.home-assistant.io/apps/reference/configuration/
+name: Automations
+version: "0.1.0"
+slug: automations
+description: Home automations written in Rust with crabode
+url: https://github.com/Jacob-Steentoft/crabode-app-template
+arch:
+  - aarch64
+  - amd64
+homeassistant_api: true
+services:
+  - mqtt:want
+options:
+  live_automations: []
+schema:
+  live_automations:
+    - str
+image: ghcr.io/jacob-steentoft/crabode-automations
