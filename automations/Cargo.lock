@@ -62,21 +62,22 @@ dependencies = [
 
 [[package]]
 name = "crabode"
-version = "0.1.0"
+version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ea98a037f3017b47fcf28c4e1007539572a68f73bd7e9af6710c5952bcf54f85"
+checksum = "853372a32c14a84a21c331d260d6f819eb05ab90475a4c4fa1bdb03d1c36cb0b"
 dependencies = [
  "crabode-client",
  "crabode-mqtt",
  "crabode-runtime",
  "crabode-testkit",
+ "serde_json",
 ]
 
 [[package]]
 name = "crabode-client"
-version = "0.1.0"
+version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ec3148aceab7afd37225f83a8cd94d797e1f06b73e7fa57617c37f48814cf2a1"
+checksum = "15fde576b631f72e7d17936527ae15fd1d3a6a3c50be7a6f3403b1bbf209a55e"
 dependencies = [
  "crabode-queue",
  "futures-util",
@@ -89,11 +90,12 @@ dependencies = [
 
 [[package]]
 name = "crabode-mqtt"
-version = "0.1.0"
+version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0be1a74f48117e9aa216107f5da7c9b5c74da2de23ae18b38f837e034f462eff"
+checksum = "5d86253a2cf83e354aecb8c3c935feac0a3494cfffa5ed77b619ebaa45086858"
 dependencies = [
  "crabode-queue",
+ "futures-core",
  "jiff",
  "serde_json",
  "thiserror",
@@ -103,9 +105,9 @@ dependencies = [
 
 [[package]]
 name = "crabode-queue"
-version = "0.1.0"
+version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4d27ee6c1253ed943414cb6e46adad56422e5f388fda59aee61dc0b13704a022"
+checksum = "9af8def861dcc6c2daf127cf13c7deb11b28ecb7f3a5a988efeebde58ac3620a"
 dependencies = [
  "futures-core",
  "thiserror",
@@ -114,9 +116,9 @@ dependencies = [
 
 [[package]]
 name = "crabode-runtime"
-version = "0.1.0"
+version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "56239b19d5bfd96d2e6101c9b62678fce749427febb06e1715136c0eec50a112"
+checksum = "495bd629717dfea8fd5589867d243acafb1cfb9156eb27d917d103617102c6f1"
 dependencies = [
  "crabode-client",
  "crabode-mqtt",
@@ -134,9 +136,9 @@ dependencies = [
 
 [[package]]
 name = "crabode-testkit"
-version = "0.1.0"
+version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a3463a21a2b70c7666a04e28d5abe7c4dd9fb27b4fe03e8dd6db28af8e261aeb"
+checksum = "e4192ef91af40384438a98de89b1eb4489da2a1b8ae0fadd3518c0ba3ab6ba14"
 dependencies = [
  "crabode-client",
  "crabode-mqtt",
@@ -317,9 +319,9 @@ checksum = "20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb"
 
 [[package]]
 name = "libc"
-version = "0.2.191"
+version = "0.2.192"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
 
 [[package]]
 name = "log"

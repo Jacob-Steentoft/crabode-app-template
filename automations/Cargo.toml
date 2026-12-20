@@ -6,14 +6,14 @@ rust-version = "1.89"
 publish = false
 
 [dependencies]
-crabode = { version = "0.1", features = ["mqtt"] }
+crabode = { version = "0.1.1", features = ["mqtt"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 tracing-subscriber = "0.3"
 
 [dev-dependencies]
-crabode = { version = "0.1", features = ["mqtt", "testing"] }
+crabode = { version = "0.1.1", features = ["mqtt", "testing"] }
 
 [profile.release]
 strip = true

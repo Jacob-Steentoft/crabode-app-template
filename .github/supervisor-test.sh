@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Installs the app under a real Supervisor, in Home Assistant's own app devcontainer, and checks
-# its log: dry run first, then live, then a stop. Needs Docker that can run privileged containers.
+# Installs the app under a real Supervisor, in Home Assistant's own app devcontainer, with its TCP token
+# switched off, and checks its log: dry run first, then live, then a stop. Needs Docker that can run
+# privileged containers.
 set -euo pipefail
 
 devcontainer=ghcr.io/home-assistant/devcontainer:6-apps@sha256:9c08de75a4d91938dab76d44846a2d297d4ce92bf80024ff15a4f6dff766855e
@@ -66,6 +67,7 @@ log_has() { log | grep -qF -- "$1"; }
 work=$(mktemp -d)
 tar --exclude=target -cf - repository.yaml automations | tar -xf - -C "$work"
 sed -i '/^image:/d' "$work/automations/config.yaml"
+echo "supervisor_api_tcp: false" >>"$work/automations/config.yaml"
 
 docker run -d --name "$container" --privileged \
   -e SUPERVISOR_CHANNEL=stable \
@@ -94,6 +96,7 @@ wait_for "the app's first start" 300 log_has "dry run: service call not sent"
 sleep 5
 dry=$(log)
 expect "connecting through the Supervisor" "$dry"
+expect 'source="SUPERVISOR_SOCKET"' "$dry"
 expect 'source="the Supervisor"' "$dry"
 expect "connected to the MQTT broker" "$dry"
 expect "generation started" "$dry"
@@ -125,4 +128,9 @@ if ((took >= stop_timeout)); then
   exit 1
 fi
 echo "stopped in ${took}s"
+if ha supervisor logs | grep -qF "App $slug called the Supervisor API over TCP"; then
+  echo "::error::the Supervisor says the app called its API over TCP"
+  report
+  exit 1
+fi
 report
