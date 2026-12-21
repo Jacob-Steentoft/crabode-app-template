@@ -1,6 +1,6 @@
 # https://contributors.home-assistant.io/apps/reference/configuration/
 name: Automations
-version: "0.1.1"
+version: "0.1.2"
 slug: automations
 description: Home automations written in Rust with crabode
 url: https://github.com/Jacob-Steentoft/crabode-app-template
