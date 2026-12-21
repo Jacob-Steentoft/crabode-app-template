@@ -58,4 +58,5 @@ MQTT integration. The app finds the broker through the Supervisor.
 
 ## Licence
 
-[MIT](LICENSE).
+[MIT-0](LICENSE): an app made from this template need not keep its notice. The crabode crates it
+depends on are [MIT](https://github.com/Jacob-Steentoft/crabode/blob/main/LICENSE).
