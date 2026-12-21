@@ -16,9 +16,9 @@ The example app has two automations: one shows a notification when the app start
 3. **Write your automations** in `automations/src/main.rs`, and test them with `cargo test` in
    `automations/`. The tests need no Home Assistant.
 4. **Type them with your own home:** generate Rust for your entities and services with
-   `crabode-codegen`, as in crabode's
-   [Getting started](https://github.com/Jacob-Steentoft/crabode/blob/main/docs/getting-started.md),
-   step 2, with `--out-dir automations/src/generated`, and add `mod generated;` to `main.rs`. Then
+   `crabode-codegen`, as in the crabode book's
+   [Generating your home](https://jacob-steentoft.github.io/crabode/getting-started/generating-your-home.html),
+   with `--out-dir automations/src/generated`, and add `mod generated;` to `main.rs`. Then
    a call to an entity or a field your home does not have does not compile. Your generated code
    names your entities, so keep that in mind before you share your copy.
 5. **Publish:** raise `version` in `automations/config.yaml`, say what changed in
