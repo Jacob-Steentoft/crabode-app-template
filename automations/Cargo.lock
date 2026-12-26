@@ -62,9 +62,9 @@ dependencies = [
 
 [[package]]
 name = "crabode"
-version = "0.1.3"
+version = "0.1.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "67ad152c3dc5e6207d3aae981082c2789358967848901231c39ea4ed21f3a1b1"
+checksum = "eeebd7e64092a5ce76ab79b820ef5c8d0a17525f6b2e8c7effaf0e082f4c9ef2"
 dependencies = [
  "crabode-client",
  "crabode-mqtt",
@@ -75,9 +75,9 @@ dependencies = [
 
 [[package]]
 name = "crabode-client"
-version = "0.1.3"
+version = "0.1.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "475708b1fc3f0fad48908ef5ea25e684725034a107b55da00ee0f4a0053749da"
+checksum = "e7f77945a4984983bba75f68169136a0a18f6b53ac22bff113d5c9b4e9275a44"
 dependencies = [
  "crabode-queue",
  "futures-util",
@@ -90,9 +90,9 @@ dependencies = [
 
 [[package]]
 name = "crabode-mqtt"
-version = "0.1.3"
+version = "0.1.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9180a273dc504824efaf4d1f92847f2e40664f9b134ffaa1e69569ba8396a053"
+checksum = "43c30b483638a144a8bae3598b275f47fa2d44e198c069d5c7b2680f7f6d448c"
 dependencies = [
  "crabode-queue",
  "futures-core",
@@ -105,9 +105,9 @@ dependencies = [
 
 [[package]]
 name = "crabode-queue"
-version = "0.1.3"
+version = "0.1.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9373a98db216b89a5c132c336b8c464752c15945358ba059e18bf7bb2541de42"
+checksum = "8b3e86dc933c85e31246ff86bc56a1f45463dbbb819389c3722877c3da4985c7"
 dependencies = [
  "futures-core",
  "thiserror",
@@ -116,9 +116,9 @@ dependencies = [
 
 [[package]]
 name = "crabode-runtime"
-version = "0.1.3"
+version = "0.1.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "07b9af8b79684ee073580bc96508c8bb54da110a3d1561da571a75b8dddcb099"
+checksum = "fac4b44998d16e29632af699966de9f00021a903949dbf716c9f86ac23124ae1"
 dependencies = [
  "crabode-client",
  "crabode-mqtt",
@@ -136,9 +136,9 @@ dependencies = [
 
 [[package]]
 name = "crabode-testkit"
-version = "0.1.3"
+version = "0.1.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2c3480bb396dd169b4695081a0686858acf0b18cc864e0f6d9039ee46a8af51c"
+checksum = "5edb57851f5ccf383f6ed920b254c17b40424fbef918419a53cc37b1b2d4a7a6"
 dependencies = [
  "crabode-client",
  "crabode-mqtt",
@@ -272,7 +272,7 @@ dependencies = [
  "portable-atomic",
  "portable-atomic-util",
  "serde_core",
- "windows-link",
+ "windows-link 0.2.1",
 ]
 
 [[package]]
@@ -560,9 +560,9 @@ dependencies = [
 
 [[package]]
 name = "tokio"
-version = "1.54.2"
+version = "1.55.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f7702d3d4e86c25d85d951165f46c3ca888d603a63ed730268bec62f60d67312"
+checksum = "ecb21a858e7bdbe77dd1bc4a733743458aa1264d26f127ee7de297c57de2af1e"
 dependencies = [
  "bytes",
  "libc",
@@ -571,7 +571,7 @@ dependencies = [
  "signal-hook-registry",
  "socket2",
  "tokio-macros",
- "windows-sys",
+ "windows-link 0.101.0",
 ]
 
 [[package]]
@@ -688,12 +688,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
 
 [[package]]
+name = "windows-link"
+version = "0.101.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f4e57b2aae53a240c62b65069a63eaf8d5fa747f5d0d8e670c5210a98847bce4"
+
+[[package]]
 name = "windows-sys"
 version = "0.61.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc"
 dependencies = [
- "windows-link",
+ "windows-link 0.2.1",
 ]
 
 [[package]]
